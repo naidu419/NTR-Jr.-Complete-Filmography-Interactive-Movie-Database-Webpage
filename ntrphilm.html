@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTR Jr. Complete Filmography</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgb(1, 75, 75));
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgb(238, 236, 236);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      background:rgb(164, 74, 25);
+      color: rgb(252, 248, 248);
+      text-align: center;
+      padding: 30px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      background:beige;
+      border-bottom: 2px solid bisque;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 15px;
+    }
+    .stat-number {
+      font-size: 2em;
+      font-weight: bold;
+      color:rgb(97, 97, 186);
+    }
+    .stat-label {
+      color:rgb(74, 73, 73);
+      margin-top: 5px;
+    }
+    .table-container {
+      overflow-x: auto;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+    th {
+      background:rebeccapurple;
+      color: white;
+      padding: 15px 10px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    td {
+      border: 1px solid rgb(238, 240, 248);
+      padding: 12px 10px;
+    }
+    tr:nth-child(even) {
+      background-color: rgb(238, 240, 248);
+    }
+    tr:hover {
+      background-color: rgb(238, 240, 248);
+      transition: background-color 0.3s;
+    }
+    img.poster {
+      width: 70px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      border: 2px solid rgb(215, 202, 202);
+      transition: transform 0.3s;
+    }
+    img.poster:hover {
+      transform: scale(1.5);
+      z-index: 100;
+    }
+    .role-cell {
+      max-width: 250px;
+      text-align: left;
+    }
+    .year {
+      font-weight: bold;
+      color:rgb(124, 124, 181);
+    }
+    .filter-section {
+      padding: 20px;
+      background:rgb(228, 228, 234);
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-section input,
+    .filter-section select {
+      padding: 10px;
+      border: 2px solid rgb(228, 228, 242);
+      border-radius: 8px;
+      font-size: 14px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .filter-section input:focus,
+    .filter-section select:focus {
+      outline: none;
+      border-color: rgb(10, 167, 192);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 NTR Jr. Complete Filmography</h1>
+    
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-number" id="totalMovies">31</div>
+        <div class="stat-label">Total Films</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">1991-2024</div>
+        <div class="stat-label">Career Span</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">33+</div>
+        <div class="stat-label">Years in Cinema</div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <input type="text" id="searchInput" placeholder="🔍 Search by movie name, role, or director...">
+      <select id="yearFilter">
+        <option value="">All Years</option>
+      </select>
+    </div>
+
+    <div class="table-container">
+      <table id="movieTable">
+        <thead>
+          <tr>
+            <th>Sr.No</th>
+            <th>Movie Name</th>
+            <th>Role(s)</th>
+            <th>Director</th>
+            <th>Producer</th>
+            <th>Release Date</th>
+            <th>Year</th>
+            <th>Image</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Ramayanam</td>
+            <td>Rama (child artist)</td>
+            <td>Gunasekhar</td>
+            <td>M. S. Reddy</td>
+            <td>12 April 1997</td>
+            <td class="year">1997</td>
+            <td><img src="rama.jpg" alt="Ramayanam" class="poster"></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Ninnu Choodalani</td>
+            <td>Lead Role (Debut as hero)</td>
+            <td>V. R. Prathap</td>
+            <td>A. M. Ratnam</td>
+            <td>4 September 2001</td>
+            <td class="year">2001</td>
+            <td><img src="ninnuchudalani.jpg" alt="Ninnu Choodalani" class="poster"></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Student No. 1</td>
+            <td>Aditya</td>
+            <td>S. S. Rajamouli</td>
+            <td>Swapna Cinema</td>
+            <td>27 September 2001</td>
+            <td class="year">2001</td>
+            <td><img src="stone.jpg" alt="Student No. 1" class="poster"></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Subbu</td>
+            <td>Subbu</td>
+            <td>P. A. Arun Prasad</td>
+            <td>Rama Brahmam</td>
+            <td>21 December 2001</td>
+            <td class="year">2001</td>
+            <td><img src="subbu.jpg" alt="Subbu" class="poster"></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Aadi</td>
+            <td>Aadi Keshava Reddy</td>
+            <td>V. V. Vinayak</td>
+            <td>Bellamkonda Suresh</td>
+            <td>28 March 2002</td>
+            <td class="year">2002</td>
+            <td><img src="Aadhi.png" alt="Aadi" class="poster"></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Allari Ramudu</td>
+            <td>Ramudu</td>
+            <td>B. Gopal</td>
+            <td>K. Achi Reddy</td>
+            <td>10 October 2002</td>
+            <td class="year">2002</td>
+            <td><img src="allriramudu.jpg" alt="Allari Ramudu" class="poster"></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Naaga</td>
+            <td>Naga</td>
+            <td>D. K. Suresh</td>
+            <td>Raasi Movies</td>
+            <td>22 November 2003</td>
+            <td class="year">2003</td>
+            <td><img src="naga.jpg" alt="Naaga" class="poster"></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Simhadri</td>
+            <td>Singamalai / Simhadri</td>
+            <td>S. S. Rajamouli</td>
+            <td>Vallabhaneni Vamsi Mohan</td>
+            <td>9 July 2003</td>
+            <td class="year">2003</td>
+            <td><img src="Simhadri.png" alt="Simhadri" class="poster"></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Andhrawala</td>
+            <td>Shankar Narayana</td>
+            <td>Puri Jagannadh</td>
+            <td>N. T. Rama Rao Jr.</td>
+            <td>1 January 2004</td>
+            <td class="year">2004</td>
+            <td><img src="andhrawala.jpg" alt="Andhrawala" class="poster"></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Samba</td>
+            <td>Samba</td>
+            <td>V. V. Vinayak</td>
+            <td>M. S. Raju</td>
+            <td>14 July 2004</td>
+            <td class="year">2004</td>
+            <td><img src="samba.jpg" alt="Samba" class="poster"></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Naa Alludu</td>
+            <td>Karthik / Siva</td>
+            <td>M. Saravanan</td>
+            <td>M. S. Reddy</td>
+            <td>11 May 2005</td>
+            <td class="year">2005</td>
+            <td><img src="naalludu.jpg" alt="Naa Alludu" class="poster"></td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>Narasimhudu</td>
+            <td>Narasimha</td>
+            <td>B. Gopal</td>
+            <td>B. Venkatarama Reddy</td>
+            <td>20 May 2005</td>
+            <td class="year">2005</td>
+            <td><img src="nara.jpg" alt="Narasimhudu" class="poster"></td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>Ashok</td>
+            <td>Ashok</td>
+            <td>Surender Reddy</td>
+            <td>Vallabhaneni Vamsi Mohan</td>
+            <td>13 July 2006</td>
+            <td class="year">2006</td>
+            <td><img src="ashok.jpg" alt="Ashok" class="poster"></td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>Rakhi</td>
+            <td>Rakesh</td>
+            <td>Krishna Vamsi</td>
+            <td>K. L. Narayana</td>
+            <td>22 December 2006</td>
+            <td class="year">2006</td>
+            <td><img src="rakhi.jpg" alt="Rakhi" class="poster"></td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td>Yamadonga</td>
+            <td>Raja / Yama</td>
+            <td>S. S. Rajamouli</td>
+            <td>Cherry & Urmila Gunnam</td>
+            <td>15 August 2007</td>
+            <td class="year">2007</td>
+            <td><img src="yamadonga.jpg" alt="Yamadonga" class="poster"></td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td>Kantri</td>
+            <td>Krishna / Kantri</td>
+            <td>Meher Ramesh</td>
+            <td>C. Ashwini Dutt</td>
+            <td>9 May 2008</td>
+            <td class="year">2008</td>
+            <td><img src="kranthi.jpg" alt="Kantri" class="poster"></td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td>Adhurs</td>
+            <td>Narasimhachari "Chari" / Narasimha</td>
+            <td>V. V. Vinayak</td>
+            <td>V. V. Vinayak</td>
+            <td>15 January 2010</td>
+            <td class="year">2010</td>
+            <td><img src="Adhurs.jpg" alt="Adhurs" class="poster"></td>
+          </tr>
+          <tr>
+            <td>18</td>
+            <td>Brindavanam</td>
+            <td>Krish</td>
+            <td>Vamsi Paidipally</td>
+            <td>Dil Raju</td>
+            <td>14 October 2010</td>
+            <td class="year">2010</td>
+            <td><img src="brundavanamjpg.jpg" alt="Brindavanam" class="poster"></td>
+          </tr>
+          <tr>
+            <td>19</td>
+            <td>Shakti</td>
+            <td>Shakthi</td>
+            <td>Meher Ramesh</td>
+            <td>C. Ashwini Dutt</td>
+            <td>1 April 2011</td>
+            <td class="year">2011</td>
+            <td><img src="sakthi.jpg" alt="Shakti" class="poster"></td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td>Oosaravelli</td>
+            <td>Tony</td>
+            <td>Surender Reddy</td>
+            <td>B. V. S. N. Prasad</td>
+            <td>6 October 2011</td>
+            <td class="year">2011</td>
+            <td><img src="oossa.jpg" alt="Oosaravelli" class="poster"></td>
+          </tr>
+          <tr>
+            <td>21</td>
+            <td>Dammu</td>
+            <td>Rama Chandra</td>
+            <td>Boyapati Srinu</td>
+            <td>Alexander Vallabha</td>
+            <td>27 April 2012</td>
+            <td class="year">2012</td>
+            <td><img src="Dhammu.jpg" alt="Dammu" class="poster"></td>
+          </tr>
+          <tr>
+            <td>22</td>
+            <td>Baadshah</td>
+            <td>Sadhu / Baadshah</td>
+            <td>Sreenu Vaitla</td>
+            <td>Bandla Ganesh</td>
+            <td>5 April 2013</td>
+            <td class="year">2013</td>
+            <td><img src="badsha.jpg" alt="Baadshah" class="poster"></td>
+          </tr>
+          <tr>
+            <td>23</td>
+            <td>Ramayya Vasthavayya</td>
+            <td>Nandu</td>
+            <td>Harish Shankar</td>
+            <td>Dil Raju</td>
+            <td>11 October 2013</td>
+            <td class="year">2013</td>
+            <td><img src="ramayya.jpg" alt="Ramayya Vasthavayya" class="poster"></td>
+          </tr>
+          <tr>
+            <td>24</td>
+            <td>Rabhasa</td>
+            <td>Ravindra Nara Simha</td>
+            <td>Santosh Srinivas</td>
+            <td>Bellamkonda Suresh</td>
+            <td>29 August 2014</td>
+            <td class="year">2014</td>
+            <td><img src="rabasa.jpg" alt="Rabhasa" class="poster"></td>
+          </tr>
+          <tr>
+            <td>25</td>
+            <td>Temper</td>
+            <td>Daya</td>
+            <td>Puri Jagannadh</td>
+            <td>Bandla Ganesh</td>
+            <td>13 February 2015</td>
+            <td class="year">2015</td>
+            <td><img src="Temper.jpg" alt="Temper" class="poster"></td>
+          </tr>
+          <tr>
+            <td>26</td>
+            <td>Nannaku Prematho</td>
+            <td>Abhiram</td>
+            <td>Sukumar</td>
+            <td>B. V. S. N. Prasad</td>
+            <td>13 January 2016</td>
+            <td class="year">2016</td>
+            <td><img src="Nanakupremato.jpg" alt="Nannaku Prematho" class="poster"></td>
+          </tr>
+          <tr>
+            <td>27</td>
+            <td>Janatha Garage</td>
+            <td>Anand</td>
+            <td>Koratala Siva</td>
+            <td>Mythri Movie Makers</td>
+            <td>1 September 2016</td>
+            <td class="year">2016</td>
+            <td><img src="janatagarage.png" alt="Janatha Garage" class="poster"></td>
+          </tr>
+          <tr>
+            <td>28</td>
+            <td>Jai Lava Kusa</td>
+            <td>Jai / Lava Kumar / Kusa</td>
+            <td>K. S. Ravindra (Bobby)</td>
+            <td>Nandamuri Kalyan Ram</td>
+            <td>21 September 2017</td>
+            <td class="year">2017</td>
+            <td><img src="jailavakusa.jpg" alt="Jai Lava Kusa" class="poster"></td>
+          </tr>
+          <tr>
+            <td>29</td>
+            <td>Aravinda Sametha Veera Raghava</td>
+            <td>Veera Raghava Reddy</td>
+            <td>Trivikram Srinivas</td>
+            <td>S. Radha Krishna</td>
+            <td>11 October 2018</td>
+            <td class="year">2018</td>
+            <td><img src="aravindasametha.png" alt="Aravinda Sametha" class="poster"></td>
+          </tr>
+          <tr>
+            <td>30</td>
+            <td>RRR</td>
+            <td>Komaram Bheem / Akhtar</td>
+            <td>S. S. Rajamouli</td>
+            <td>D. V. V. Danayya</td>
+            <td>25 March 2022</td>
+            <td class="year">2022</td>
+            <td><img src="RRR.png" alt="RRR" class="poster"></td>
+          </tr>
+          <tr>
+            <td>31</td>
+            <td>Devara: Part 1</td>
+            <td>Devara / Vara</td>
+            <td>Koratala Siva</td>
+            <td>Yuvasudha Arts & NTR Arts</td>
+            <td>27 September 2024</td>
+            <td class="year">2024</td>
+            <td><img src="Devara.png" alt="Devara" class="poster"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const table = document.getElementById('movieTable');
+    const tbody = table.getElementsByTagName('tbody')[0];
+    const searchInput = document.getElementById('searchInput');
+    const yearFilter = document.getElementById('yearFilter');
+    const rows = Array.from(tbody.getElementsByTagName('tr'));
+    const years = new Set();
+    rows.forEach(row => {
+      const yearCell = row.cells[6];
+      if (yearCell) years.add(yearCell.textContent);
+    });
+    Array.from(years).sort((a, b) => b - a).forEach(year => {
+      const option = document.createElement('option');
+      option.value = year;
+      option.textContent = year;
+      yearFilter.appendChild(option);
+    });
+
+    function filterTable() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const selectedYear = yearFilter.value;
+      rows.forEach(row => {
+        const movieName = row.cells[1].textContent.toLowerCase();
+        const role = row.cells[2].textContent.toLowerCase();
+        const director = row.cells[3].textContent.toLowerCase();
+        const year = row.cells[6].textContent;
+        const matchesSearch = movieName.includes(searchTerm) || 
+                            role.includes(searchTerm) || 
+                            director.includes(searchTerm);
+        const matchesYear = !selectedYear || year === selectedYear;
+        row.style.display = matchesSearch && matchesYear ? '' : 'none';
+      });
+      const visibleRows = rows.filter(row => row.style.display !== 'none');
+      document.getElementById('totalMovies').textContent = visibleRows.length;
+    }
+    searchInput.addEventListener('input', filterTable);
+    yearFilter.addEventListener('change', filterTable);
+  </script>
+</body>
+</html>
